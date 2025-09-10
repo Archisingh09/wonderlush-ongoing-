@@ -1,0 +1,89 @@
+<% layout("/layouts/boilerplates") %>
+<style>
+    
+    h1{
+        color: #880d1e;
+        margin-top: 50px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* adds space between each child */
+    }
+    .form-control{
+        width: 650px;
+    }
+
+
+    input , textarea{
+        padding: 10px;
+        border: 2px solid #880d1e;
+        border-radius: 10px;
+    }
+    .invalid-feedback{
+        margin-top: 2px;
+    }
+
+    button{
+        padding: 5px;
+        border: 2px solid #880d1e;
+        border-radius: 5px;
+        width: 100px ;
+        margin-bottom: 40px;
+    }
+    button:hover{
+        background-color: #880d1e;
+    }
+    .btn{
+        
+        background-color: #f2688d;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        width: 100px;
+        margin-top: 100px;
+    }
+    .btn:hover{
+        background-color: #880d1e;
+    }
+    
+    .new-form{
+        
+        margin-left: 330px;
+        width: 600px;
+    }
+   
+</style>
+<body>
+    <h1>Signin</h1>
+    <form action="/listings" method="post" class="new-form needs-validation" novalidate >
+
+        <div>
+            <label for="title" class="form-lebel">Title</label>
+            
+           <input type="text"
+            name="listing[title]" 
+            placeholder="enter username.."
+            class="form-control" required  >
+            <div class="invalid-feedback">please enter Username!</div>
+        </div>
+        
+        <div class="row">
+         <div class="mb-3 col-md-4">
+            <label for="title" class="form-lebel">Email</label>
+            
+        <input type="email" 
+            name="listing[price]"
+            placeholder="enter Email.."
+            class="form-control" required>
+            <div class="invalid-feedback"> please enter email </div>
+          
+        </div>
+        
+        <button class="btn ">Add</button>
+    
+
+    </form>
+</body>

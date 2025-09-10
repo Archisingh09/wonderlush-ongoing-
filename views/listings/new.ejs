@@ -1,0 +1,116 @@
+<% layout("/layouts/boilerplates") %>
+<style>
+    
+    h1{
+        color: #880d1e;
+        margin-top: 50px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* adds space between each child */
+    }
+
+
+    input , textarea{
+        padding: 10px;
+        border: 2px solid #880d1e;
+        border-radius: 10px;
+    }
+    .invalid-feedback{
+        margin-top: 2px;
+    }
+
+    button{
+        padding: 5px;
+        border: 2px solid #880d1e;
+        border-radius: 5px;
+        width: 100px ;
+        margin-bottom: 40px;
+    }
+    button:hover{
+        background-color: #880d1e;
+    }
+    .btn{
+        
+        background-color: #f2688d;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }
+    .btn:hover{
+        background-color: #880d1e;
+    }
+    
+    .new-form{
+        
+        margin-left: 330px;
+        width: 600px;
+    }
+   
+</style>
+<body>
+    <h1>Create a new listing</h1>
+    <form action="/listings" method="post" class="new-form needs-validation" novalidate >
+
+        <div>
+            <label for="title" class="form-lebel">Title</label>
+            
+           <input type="text"
+            name="listing[title]" 
+            placeholder="enter title.."
+            class="form-control" required  >
+            <div class="invalid-feedback">please enter title!</div>
+        </div>
+         <div>
+            <label for="title" class="form-lebel">Description</label>
+            <textarea name="listing[description]"
+             placeholder="enter Description.." 
+             class="form-control" required >
+        </textarea>
+        
+            <div class="invalid-feedback">please enter Description!</div>
+          
+        </div>
+        <div class="row">
+         <div class="mb-3 col-md-4">
+            <label for="title" class="form-lebel">Price</label>
+            
+        <input type="number" 
+            name="listing[price]"
+            placeholder="enter Price.."
+            class="form-control" required>
+            <div class="invalid-feedback">please enter Price!</div>
+          
+        </div>
+         <div class="mb-3 col-md-8">
+            <label for="title" class="form-lebel"> Country</label>
+            
+        <input type="text" name="listing[country]" placeholder="enter country.."
+        class="form-control" required>
+        
+            <div class="invalid-feedback">please enter Country!</div>
+        </div>
+        </div>
+         <div>
+            <label for="title" class="form-lebel">Location</label>
+            
+           
+        <input type="text" name="listing[location]" placeholder="enter location.." class="form-control" required>
+            <div class="invalid-feedback">please enter Location!</div>
+        </div>
+         
+         <div>
+            <label for="title" class="form-lebel">image</label>
+            
+        <input type="text" name="listing[image]" placeholder="upload image.." class="form-control" required>
+            <div class="invalid-feedback">please upload Image!</div>
+        </div>  
+        
+        <button class="btn ">Add</button>
+    
+
+    </form>
+</body>
